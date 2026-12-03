@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { stat } from "node:fs/promises";
+import { randomUUID } from "node:crypto";
 import { basename, dirname, resolve } from "node:path";
 import { getAccessToken, authorize, clearConfig, isAuthorizationError, readJsonResponse, requestHeaders } from "./lib/auth.mjs";
 import { publishHtml, publishFiles } from "./lib/publish.mjs";
@@ -11,10 +12,12 @@ const lanvoBaseDomain = (process.env.LANVO_BASE_DOMAIN || "lanvo.app").replace(/
 const args = process.argv.slice(2);
 const replaceTarget = readOption(args, "--replace") || readOption(args, "--project");
 const domainTarget = readOption(args, "--domain");
+const useCredit = args.includes("--use-credit");
+const creditRequestId = useCredit ? randomUUID() : undefined;
 const htmlPath = args.find((arg) => !arg.startsWith("-") && arg !== replaceTarget && arg !== domainTarget);
 
 if (!htmlPath) {
-  console.error("Usage: node scripts/publish.mjs path/to/index.html|project-dir [--replace preview-url|slug|project-id]");
+  console.error("Usage: node scripts/publish.mjs path/to/index.html|project-dir [--replace preview-url|slug|project-id] [--use-credit]");
   process.exit(1);
 }
 
@@ -63,7 +66,7 @@ async function publish(accessToken, replace) {
   const inputStat = await stat(absolutePath);
 
   if (inputStat.isDirectory()) {
-    return publishFiles(accessToken, absolutePath, replace);
+    return publishFiles(accessToken, absolutePath, replace, { useCredits: useCredit, creditRequestId });
   }
 
   if (absolutePath.toLowerCase().endsWith(".zip")) {
@@ -71,10 +74,10 @@ async function publish(accessToken, replace) {
   }
 
   if (basename(absolutePath).toLowerCase() === "index.html") {
-    return publishFiles(accessToken, dirname(absolutePath), replace);
+    return publishFiles(accessToken, dirname(absolutePath), replace, { useCredits: useCredit, creditRequestId });
   }
 
-  return publishHtml(accessToken, absolutePath, replace);
+  return publishHtml(accessToken, absolutePath, replace, { useCredits: useCredit, creditRequestId });
 }
 
 async function run(accessToken) {

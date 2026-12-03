@@ -113,7 +113,7 @@ export async function collectFiles(root) {
   });
 }
 
-export async function publishHtml(accessToken, absolutePath, replace) {
+export async function publishHtml(accessToken, absolutePath, replace, creditOptions = {}) {
   const html = await readFile(absolutePath, "utf8");
   const response = await fetch(`${appUrl}/api/skill/publish`, {
     method: "POST",
@@ -123,6 +123,7 @@ export async function publishHtml(accessToken, absolutePath, replace) {
       html,
       sourceType: "html",
       ...(replace ? { replace } : {}),
+      ...(creditOptions.useCredits ? { useCredits: true, creditRequestId: creditOptions.creditRequestId } : {}),
       ...(skillVersion ? { skillVersion } : {}),
     }),
   });
@@ -131,7 +132,7 @@ export async function publishHtml(accessToken, absolutePath, replace) {
   return { url: result.url, projectId: result.projectId, clientUpdate: result.clientUpdate ?? null };
 }
 
-export async function publishFiles(accessToken, root, replace) {
+export async function publishFiles(accessToken, root, replace, creditOptions = {}) {
   const rawFiles = await collectFiles(root);
   const { files, issues } = await validateAndFixLocalRefs(rawFiles, dirname(root));
   if (issues.fixed.length > 0) {
@@ -158,6 +159,7 @@ export async function publishFiles(accessToken, root, replace) {
       files,
       sourceType: "files",
       ...(replace ? { replace } : {}),
+      ...(creditOptions.useCredits ? { useCredits: true, creditRequestId: creditOptions.creditRequestId } : {}),
       ...(skillVersion ? { skillVersion } : {}),
     }),
   });

@@ -30,6 +30,7 @@ To update an existing preview link in place, pass the current preview URL, slug,
 
 ```bash
 node scripts/publish.mjs path/to/project-dir --replace https://preview.hosthtmlfile.com/abc123/index.html
+node scripts/publish.mjs path/to/project-dir --use-credit
 ```
 
 To publish to a custom Lanvo subdomain (requires a paid plan or free trial):
@@ -51,6 +52,7 @@ If the subdomain is already linked to a project you own, this automatically upda
 - Passing `index.html` uploads allowed static files from the same directory, including CSS, JS, images, fonts, JSON, and text files.
 - Passing another `.html` file uploads only that file.
 - Passing `--replace` keeps the existing preview URL and swaps in a new deployment for that project.
+- On the Free plan, pass `--use-credit` only when the user explicitly chooses to spend one publish credit. It grants a 30-day preview; each successful new publish or update consumes one credit. Pro and Max publishing uses subscription benefits first. Buy packs at `https://hosthtmlfile.com/pricing#credit-packs`.
 - The CLI session is stored at `~/.host-html-file/config.json`. A session already stored at `~/.htmlshare/config.json` is still read.
 - If authorization fails, the publisher clears the invalid token, opens the login page, and retries once after authorization.
 - Free accounts can publish up to 10 projects total. Deleted projects still count toward this lifetime publish limit, so do not tell users to delete old projects to free a slot. If the publisher returns `project_limit_reached`, tell the user to upgrade at `https://hosthtmlfile.com/pricing` or use another account.

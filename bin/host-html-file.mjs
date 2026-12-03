@@ -31,15 +31,17 @@ const legacyAgentTargets = {
 function usage() {
   return `Usage:
   host-html-file login
-  host-html-file publish <path/to/index.html|project-dir> [--domain subdomain.lanvo.app]
-  host-html-file update <path/to/index.html|project-dir> --replace <preview-url|slug|project-id> [--domain subdomain.lanvo.app]
+  host-html-file publish <path/to/index.html|project-dir> [--use-credit] [--domain subdomain.lanvo.app]
+  host-html-file update <path/to/index.html|project-dir> --replace <preview-url|slug|project-id> [--use-credit] [--domain subdomain.lanvo.app]
   host-html-file install [--agent codex|claude|cursor|all] [--dry-run]
 
 Examples:
   npx host-html-file login
   npx host-html-file publish ./dist
+  npx host-html-file publish ./dist --use-credit
   npx host-html-file publish ./dist --domain myapp.lanvo.app
   npx host-html-file update ./dist --replace https://preview.hosthtmlfile.com/abc123/index.html
+  npx host-html-file update ./dist --replace https://preview.hosthtmlfile.com/abc123/index.html --use-credit
   npx host-html-file update ./dist --domain myapp.lanvo.app
   npx host-html-file install
   npx host-html-file install --agent codex
