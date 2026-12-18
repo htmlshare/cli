@@ -29,7 +29,7 @@ node scripts/publish.mjs path/to/project-dir
 To update an existing preview link in place, pass the current preview URL, slug, or project ID:
 
 ```bash
-node scripts/publish.mjs path/to/project-dir --replace https://preview.hosthtmlfile.com/abc123/index.html
+node scripts/publish.mjs path/to/project-dir --replace https://preview.lanvo.app/abc123/index.html
 node scripts/publish.mjs path/to/project-dir --use-credit
 ```
 
@@ -82,7 +82,7 @@ await fetch("/__hosthtmlfile/state", {
 
 Use a leading `/`. Empty state is `{}`. Last write wins. Re-publishing HTML keeps the blob; deleting or expiring the project deletes it. Custom Lanvo domains can use the same per-project blob. A page must not read or write another project's `/__hosthtmlfile/state`.
 
-**User blob** (Pro/Max only, only on `preview.hosthtmlfile.com`):
+**User blob** (Pro/Max only, on `preview.lanvo.app`):
 
 ```js
 const token = document.querySelector('meta[name="hosthtmlfile-user-state"]')?.content;
@@ -100,4 +100,4 @@ await fetch("/__hosthtmlfile/user-state", {
 });
 ```
 
-Anyone who opens any of the owner's preview links can read that meta token and therefore the user blob. Guest previews and Lanvo hosts do not have user-state. Do not use cookies. Do not treat this as auth or a backend.
+Anyone who opens the owner's `preview.lanvo.app` links can read that meta token and therefore the user blob. Guest previews and customer Lanvo subdomains do not have user-state. Do not use cookies. Do not treat this as auth or a backend.

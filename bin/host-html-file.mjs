@@ -40,8 +40,8 @@ Examples:
   npx host-html-file publish ./dist
   npx host-html-file publish ./dist --use-credit
   npx host-html-file publish ./dist --domain myapp.lanvo.app
-  npx host-html-file update ./dist --replace https://preview.hosthtmlfile.com/abc123/index.html
-  npx host-html-file update ./dist --replace https://preview.hosthtmlfile.com/abc123/index.html --use-credit
+  npx host-html-file update ./dist --replace https://preview.lanvo.app/abc123/index.html
+  npx host-html-file update ./dist --replace https://preview.lanvo.app/abc123/index.html --use-credit
   npx host-html-file update ./dist --domain myapp.lanvo.app
   npx host-html-file install
   npx host-html-file install --agent codex

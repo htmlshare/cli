@@ -18,8 +18,8 @@ npx host-html-file publish ./dist --use-credit
 Update an existing preview link in place:
 
 ```bash
-npx host-html-file update ./dist --replace https://preview.hosthtmlfile.com/abc123/index.html
-npx host-html-file update ./dist --replace https://preview.hosthtmlfile.com/abc123/index.html --use-credit
+npx host-html-file update ./dist --replace https://preview.lanvo.app/abc123/index.html
+npx host-html-file update ./dist --replace https://preview.lanvo.app/abc123/index.html --use-credit
 ```
 
 Publish to a custom Lanvo subdomain (requires a paid plan or free trial):
